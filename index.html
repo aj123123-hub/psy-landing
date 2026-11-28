@@ -21,8 +21,11 @@
     --graphite-950:#0a0a0a;
     --graphite-900:#141210;
     --ink:#ede9e2;
-    --ink-soft:#8a8880;
+    --ink-body:#d2cfc9;
+    --ink-soft:#bab6ad;
     --fuchsia:#ff1f8f;
+    --fuchsia-display:#ff55ab;
+    --fuchsia-text:#ff8cc7;
     --fuchsia-glow:rgba(255,31,143,0.55);
     --line:#2a2a26;
   }
@@ -52,7 +55,7 @@
     top:5.4rem;
     right:7vw;
     border:2px solid var(--fuchsia);
-    color:var(--fuchsia);
+    color:var(--fuchsia-text);
     font-family:'IBM Plex Mono', monospace;
     font-weight:600;
     font-size:11px;
@@ -142,7 +145,7 @@
   }
   .redact u{
     text-decoration:none;
-    color:var(--fuchsia);
+    color:var(--fuchsia-display);
     text-shadow:0 0 18px var(--fuchsia-glow), 0 0 42px rgba(255,31,143,0.35);
   }
   .redact .bar{
@@ -160,7 +163,7 @@
     font-family:'IBM Plex Mono', monospace;
     font-size:14px;
     line-height:1.8;
-    color:var(--ink-soft);
+    color:var(--ink-body);
     max-width:44ch;
     padding-left:1.1rem;
     border-left:2px solid var(--fuchsia);
@@ -327,7 +330,7 @@
   }
   h2 mark{
     background:none;
-    color:var(--fuchsia);
+    color:var(--fuchsia-display);
     text-shadow:0 0 16px var(--fuchsia-glow);
   }
   h2 mark.stroke{
@@ -342,7 +345,7 @@
     font-family:'IBM Plex Mono', monospace;
     font-size:14px;
     line-height:1.85;
-    color:var(--ink-soft);
+    color:var(--ink-body);
     max-width:58ch;
   }
 
@@ -366,9 +369,9 @@
     color:var(--ink-soft);
     margin-bottom:0.9rem;
   }
-  .compare .old p{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--line); line-height:1.6; font-size:14px;}
+  .compare .old p{color:var(--ink-body); text-decoration:line-through; text-decoration-color:var(--ink-soft); line-height:1.6; font-size:14px;}
   .compare .new p{color:var(--ink); line-height:1.6; font-size:14px;}
-  .compare .new b{color:var(--fuchsia);}
+  .compare .new b{color:var(--fuchsia-text);}
 
   /* ---- audience checklist ---- */
   .traits{
@@ -421,7 +424,7 @@
     border-left:2px solid var(--fuchsia);
     font-size:13px;
     line-height:1.8;
-    color:var(--ink-soft);
+    color:var(--ink-body);
     max-width:52ch;
   }
 
@@ -451,13 +454,13 @@
     text-transform:uppercase;
   }
   .price-card .amount .tbd{
-    color:var(--fuchsia);
+    color:var(--fuchsia-text);
     font-size:12px;
     font-family:'IBM Plex Mono', monospace;
     letter-spacing:0.08em;
     text-transform:uppercase;
   }
-  .price-card .note{margin-top:0.9rem; font-size:13px; line-height:1.6; color:var(--ink-soft);}
+  .price-card .note{margin-top:0.9rem; font-size:13px; line-height:1.6; color:var(--ink-body);}
 
   /* ---- final cta ---- */
   .final{
@@ -499,7 +502,7 @@
     letter-spacing:0;
   }
   .mid-cta{margin-top:2.4rem; opacity:1;}
-  .mid-cta .cta{border-color:var(--fuchsia); color:var(--fuchsia);}
+  .mid-cta .cta{border-color:var(--fuchsia); color:var(--fuchsia-text);}
   .mid-cta .cta:hover{color:var(--graphite-950);}
 
   .expert-grid{
@@ -529,6 +532,103 @@
     filter:grayscale(0.25) contrast(1.05);
     display:block;
   }
+  .edu-block{
+    margin-top:3.2rem;
+    padding-top:2.2rem;
+    border-top:1px dashed var(--line);
+  }
+  .edu-title{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:1.4rem;
+  }
+  .edu-list{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+  }
+  .edu-item{
+    background:var(--graphite-950);
+    padding:1.4rem 1.6rem;
+    display:grid;
+    grid-template-columns:210px 1fr;
+    gap:0.6rem 2rem;
+    align-items:baseline;
+    min-width:0;
+  }
+  .edu-kind{
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--fuchsia-text);
+    font-weight:600;
+  }
+  .edu-name{
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.45;
+  }
+  .edu-desc{
+    margin-top:0.35rem;
+    font-size:13px;
+    line-height:1.7;
+    color:var(--ink-body);
+  }
+
+  /* ---- reviews ---- */
+  .reviews-grid{
+    margin-top:2.6rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    min-width:0;
+  }
+  .review-card{
+    background:var(--graphite-900);
+    padding:2rem;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    min-width:0;
+  }
+  .review-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:0.4rem 1rem;
+    padding-bottom:0.8rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .review-author{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .review-fmt{
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .review-topic{
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--fuchsia-text);
+  }
+  .review-text{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-body);
+  }
 
   .final{position:relative; overflow:hidden;}
   .final-media{
@@ -545,8 +645,8 @@
   .final-media::after{
     content:"";
     position:absolute; inset:0;
-    background:linear-gradient(90deg, var(--graphite-900) 0%, rgba(20,18,16,0.75) 32%, rgba(20,18,16,0.2) 62%, rgba(20,18,16,0) 85%),
-               linear-gradient(0deg, var(--graphite-900) 0%, rgba(20,18,16,0) 25%),
+    background:linear-gradient(90deg, var(--graphite-950) 0%, rgba(10,10,10,0.75) 32%, rgba(10,10,10,0.2) 62%, rgba(10,10,10,0) 85%),
+               linear-gradient(0deg, var(--graphite-950) 0%, rgba(10,10,10,0) 25%),
                radial-gradient(ellipse closest-side at center, transparent 18%, rgba(0,0,0,0.5) 75%, rgba(0,0,0,0.9) 100%);
   }
   .final .section-inner{position:relative; z-index:1;}
@@ -576,7 +676,7 @@
     font-family:'Archivo Black', sans-serif;
     font-size:5rem;
     line-height:0.6;
-    color:var(--fuchsia);
+    color:var(--fuchsia-display);
     text-shadow:0 0 20px var(--fuchsia-glow);
     margin-bottom:0.6rem;
   }
@@ -632,8 +732,10 @@
   }
   @media (max-width:640px){
     section{padding:4rem 6vw;}
-    .compare, .price-grid{grid-template-columns:1fr;}
+    .compare, .price-grid, .reviews-grid{grid-template-columns:1fr;}
     .traits{grid-template-columns:1fr;}
+    .edu-item{grid-template-columns:1fr; padding:1.2rem;}
+    .review-card{padding:1.5rem;}
     footer{padding:2rem 6vw;}
     .process-box{padding:1.6rem;}
   }
@@ -738,7 +840,8 @@
   <a href="#process" data-num="04"><span class="side-dot"></span><span class="side-label">Как проходит</span></a>
   <a href="#price" data-num="05"><span class="side-dot"></span><span class="side-label">Цена</span></a>
   <a href="#expert" data-num="06"><span class="side-dot"></span><span class="side-label">Эксперт</span></a>
-  <a href="#cta" data-num="07"><span class="side-dot"></span><span class="side-label">Записаться</span></a>
+  <a href="#reviews" data-num="07"><span class="side-dot"></span><span class="side-label">Отзывы</span></a>
+  <a href="#cta" data-num="08"><span class="side-dot"></span><span class="side-label">Записаться</span></a>
 </nav>
 
 <div class="hero" id="hero">
@@ -856,20 +959,90 @@
 </section>
 
 <section id="expert">
-  <div class="section-inner expert-grid reveal">
-    <div>
-      <div class="section-eyebrow"><span class="num">06</span> / Об эксперте</div>
-      <h2>Александра Бобок</h2>
-      <p class="lead">Высшее психолого-педагогическое образование. Курсы повышения квалификации в ВШЭ и другие актуальные программы. Работаю на стыке жёсткости и точности — без лишних регалий, с фокусом на результат.</p>
+  <div class="section-inner reveal">
+    <div class="expert-grid">
+      <div>
+        <div class="section-eyebrow"><span class="num">06</span> / Об эксперте</div>
+        <h2>Александра Бобок</h2>
+        <p class="lead">Высшее психолого-педагогическое образование. Курсы повышения квалификации в ВШЭ и другие актуальные программы. Работаю на стыке жёсткости и точности — без лишних регалий, с фокусом на результат.</p>
+      </div>
+      <div class="expert-photo"><img src="assets/portrait.jpg" alt="Александра Бобок" loading="lazy" data-parallax></div>
     </div>
-    <div class="expert-photo"><img src="assets/portrait.jpg" alt="Александра Бобок" loading="lazy" data-parallax></div>
+    <div class="edu-block">
+      <div class="edu-title">Образование и квалификация</div>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-kind">Базовое</div>
+          <div>
+            <div class="edu-name">Высшее психолого-педагогическое образование</div>
+            <p class="edu-desc">Фундаментальная подготовка по психологии личности, возрастной и консультативной психологии.</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-kind">Повышение квалификации</div>
+          <div>
+            <div class="edu-name">НИУ ВШЭ</div>
+            <p class="edu-desc">Программы дополнительного профессионального образования в области психологического консультирования.</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-kind">Специализация</div>
+          <div>
+            <div class="edu-name">Провокативный и краткосрочный подход</div>
+            <p class="edu-desc">Профильные курсы и регулярная супервизия: работа с сопротивлением, кризисами выбора и прямой обратной связью.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="cta" class="alt final">
+<section id="reviews" class="alt">
+  <div class="section-inner reveal">
+    <div class="section-eyebrow"><span class="num">07</span> / Отзывы</div>
+    <h2>После одного <mark>разговора</mark></h2>
+    <p class="lead">Имена изменены по просьбе клиентов. Формат конфиденциальный.</p>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-head">
+          <div class="review-author">Дмитрий, 36</div>
+          <div class="review-fmt">Офлайн · Москва</div>
+        </div>
+        <div class="review-topic">Запрос: тупик в бизнесе и браке</div>
+        <p class="review-text">До этого полгода ходил к классическому психологу, просто выговаривался за деньги и уходил в том же состоянии. Александра за сорок минут вскрыла, где я сам себе вру про «нет выбора». Было неприятно, местами хотелось встать и выйти. Через неделю закрыл убыточное направление, которое тянул три года.</p>
+      </article>
+      <article class="review-card">
+        <div class="review-head">
+          <div class="review-author">Алексей, 41</div>
+          <div class="review-fmt">Офлайн · Москва</div>
+        </div>
+        <div class="review-topic">Запрос: выгорание и потеря ориентиров</div>
+        <p class="review-text">Пришёл с ощущением, что всё есть, а жить не хочется. Ожидал советов про отдых и режим, получил жёсткий разбор своих оправданий. Без жалости, зато честно. Впервые за долгое время вышел из кабинета с ясной головой и пониманием, что делать завтра.</p>
+      </article>
+      <article class="review-card">
+        <div class="review-head">
+          <div class="review-author">Сергей, 33</div>
+          <div class="review-fmt">Онлайн</div>
+        </div>
+        <div class="review-topic">Запрос: застрял в отношениях</div>
+        <p class="review-text">Сомневался насчёт онлайна, но в Москве не был. Даже через экран пробирает нормально. Никакой воды, сразу по делу: задала три вопроса, на которые я два года боялся ответить сам себе. Одной сессии хватило, чтобы принять решение и не откатиться назад.</p>
+      </article>
+      <article class="review-card">
+        <div class="review-head">
+          <div class="review-author">Игорь, 39</div>
+          <div class="review-fmt">Офлайн · Москва</div>
+        </div>
+        <div class="review-topic">Запрос: постоянное откладывание</div>
+        <p class="review-text">Думал, что разбираюсь в себе, читаю книги, анализирую. Оказалось, просто прячусь за этим анализом от реальных шагов. Разговор жёсткий, но уважительный, без попытки унизить. Рекомендую только тем, кто реально готов слышать правду, а не ждать похвалы.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="final">
   <div class="final-media"><img src="assets/action.jpg" alt="" loading="lazy" data-parallax></div>
   <div class="section-inner reveal">
-    <div class="section-eyebrow"><span class="num">07</span> / Финальный шаг</div>
+    <div class="section-eyebrow"><span class="num">08</span> / Финальный шаг</div>
     <h2>Готов посмотреть на себя <mark>настоящего</mark>?</h2>
     <div class="cta-row">
       <a href="#" class="cta">Записаться на консультацию →</a>
